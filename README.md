@@ -22,6 +22,10 @@
 <a href="https://github.com/Mariiiiiio/pionex-tg-bot"><img src="./assets/card-pionex-tg-bot.svg" alt="Pionex Telegram AI Bot: manage spot grid bots by chatting. 16 unit tests passing."></a>
 </p>
 
+<p align="center"><img src="./assets/sec-live.svg" alt="Telemetry"></p>
+
+<p align="center"><img src="./assets/telemetry.svg" alt="Live GitHub stats: contributions, streaks, stars and languages, refreshed daily."></p>
+
 <p align="center"><img src="./assets/sec-stack.svg" alt="Toolkit"></p>
 
 <p align="center"><img src="./assets/stack.svg" alt="Toolkit: AI and research, Apple platforms, backend and data."></p>
