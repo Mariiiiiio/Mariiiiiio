@@ -155,9 +155,9 @@ def panel(w, h, uid="", haze=(.85, 0), earth_at=None, nstars=6, scan_delay=None,
                   f'<path d="M20 1.5H{w-20}" stroke="#fff" stroke-opacity=".07"/>')
 
 
-def sprite(name, x, y, k=1):
-    """A pixelfx effect: its frame strip embedded as a PNG, stepped through with CSS steps()."""
-    m = FX["effects"][name]
+def sprite(name, x, y, k=1, m=None):
+    """A frame strip (a pixelfx effect by default) embedded as a PNG, stepped through with CSS steps()."""
+    m = m or FX["effects"][name]
     w, h, n = m["w"], m["h"], m["n"]
     data = base64.b64encode(open(f"assets/fx/{name}.png", "rb").read()).decode()
     return (f'<style>.s-{name}{{animation:s-{name} {n/m["fps"]:.3f}s steps({n}) infinite}}'
@@ -235,28 +235,44 @@ W = 840
 meta = "LONDON, UK  ·  MSC AI APPLICATIONS & INNOVATION, IMPERIAL COLLEGE LONDON  ·  MARIIIIIIO.CLOUD"
 svg("meta", W, 28, text(W / 2, 18, meta, 10.5, MUTE, MONO, 500, "middle", ls=1.4), meta)
 
-# banner
+# banner: the avatar drifting in zero g over a pixel Earth (space.mjs renders both from the portfolio's assets).
+# The earlier pixel banner with item slots is kept as backup/banner-pixel-v1.svg.
+SP = json.load(open("assets/fx/space.json"))
 BW, BH = 1200, 340
-name_svg, nw = heading(0, 0, "WALLACE CHEN", 9)
-nx = (BW - nw) // 2
+EX, EY, ER, EK = 1000, 880, 660, 5  # globe centre and radius; EK screen px per map px
+tw, th = SP["earth"]["w"] * EK, SP["earth"]["h"] * EK
+ex0 = EX - SP["earth"]["w"] // 2 * EK  # longitude 0 (London) faces us at the start
+ey0 = EY - ER - 17 * EK  # map row 17 (~66N) sits at the limb, so the North Atlantic and Europe show
+emap = base64.b64encode(open("assets/fx/earth.png", "rb").read()).decode()
+name_svg, nw = heading(0, 0, "WALLACE CHEN", 7)
 handle, hw_ = pix(0, 0, "> MARIIIIIIO", 4, SIGNAL, "mini")
-hx = (BW - hw_ - 24) // 2
-b = (f'<g clip-path="url(#clb)"><rect width="{BW}" height="{BH}" fill="{SPACE}"/>'
-     f'<ellipse class="haze" cx="{BW/2}" cy="{BH}" rx="{BW*.6}" ry="{BH*.8}" fill="url(#hzb)"/>'
-     + stars(BW, BH, 70, 4, avoid=[(260, 60, 680, 200), (50, 66, 180, 206), (970, 66, 180, 206)])
-     + f'<circle cx="600" cy="1530" r="1240" fill="#0b1116"/><circle cx="600" cy="1530" r="1240" fill="url(#pxb)"/>'
-     f'<circle cx="600" cy="1530" r="1240" fill="none" stroke="{SIGNAL}" stroke-width="2" opacity=".9"/>'
-     f'<circle cx="600" cy="1530" r="1246" fill="none" stroke="{SIGNAL}" stroke-width="8" opacity=".12"/></g>'
+b = (f'<style>.spin{{animation:spin 240s steps({SP["earth"]["w"]}) infinite}}@keyframes spin{{to{{transform:translateX({tw}px)}}}}'
+     f'.bob{{animation:bob 7s steps(14) infinite}}@keyframes bob{{50%{{transform:translate(-8px,-12px)}}}}</style>'
+     f'<defs><clipPath id="globe"><circle cx="{EX}" cy="{EY}" r="{ER}"/></clipPath>'
+     f'<radialGradient id="shade" cx=".3" cy=".08" r=".75"><stop offset="0" stop-color="#04060c" stop-opacity="0"/>'
+     f'<stop offset=".45" stop-color="#04060c" stop-opacity=".25"/><stop offset="1" stop-color="#04060c" stop-opacity=".92"/></radialGradient>'
+     f'<radialGradient id="atmo"><stop offset=".9" stop-color="{SIGNAL}" stop-opacity="0"/><stop offset=".965" stop-color="{SIGNAL}" stop-opacity=".22"/>'
+     f'<stop offset="1" stop-color="{SIGNAL}" stop-opacity="0"/></radialGradient></defs>'
+     f'<g clip-path="url(#clb)"><rect width="{BW}" height="{BH}" fill="{SPACE}"/>'
+     f'<ellipse class="haze" cx="{EX}" cy="{EY-ER}" rx="{BW*.5}" ry="{BH*.6}" fill="url(#hzb)"/>'
+     + stars(BW, BH, 80, 4, avoid=[(40, 60, 560, 210)])
+     + f'<circle cx="{EX}" cy="{EY}" r="{ER*1.06:.0f}" fill="url(#atmo)"/>'
+     f'<g clip-path="url(#globe)"><rect x="{EX-ER}" y="{EY-ER}" width="{2*ER}" height="{2*ER}" fill="#0a1a33"/>'
+     f'<g class="spin">' + "".join(f'<image x="{ex0 + i*tw}" y="{ey0}" width="{tw}" height="{th}" style="image-rendering:pixelated" href="data:image/png;base64,{emap}"/>' for i in (-1, 0, 1))
+     + f'</g><rect x="{EX-ER}" y="{EY-ER}" width="{2*ER}" height="{2*ER}" fill="url(#pxb)"/>'
+     f'<rect x="{EX-ER}" y="{EY-ER}" width="{2*ER}" height="{2*ER}" fill="url(#shade)"/></g>'
+     f'<circle cx="{EX}" cy="{EY}" r="{ER}" fill="none" stroke="{SIGNAL}" stroke-width="2" opacity=".85"/>'
+     f'<g class="bob">{sprite("avatar", 800, 16, 2, SP["avatar"])}</g></g>'
      f'<path d="{notch(BW-1, BH-1, 6, .5, .5)}" fill="none" stroke="{LINE}"/>'
      f'<g stroke="{SIGNAL}" stroke-width="2" fill="none" opacity=".6"><path d="M24 48V24h24M1176 48V24h-24M24 292v24h24M1176 292v24h-24"/></g>'
      + hud(44, 46, "Sector_01 · London, UK", "#8a96a0")
      + text(1156, 46, "SIGNAL ", 12, "#8a96a0", MONO, 500, "end", 2).replace("</text>", "")
      + f'<tspan fill="{SIGNAL}" class="cur">■■■■□</tspan></text>'
-     + f'<g transform="translate({nx} 76)">{name_svg}</g>'
-     + f'<g transform="translate({hx} 172)">{handle}<rect class="cur" x="{hw_ + 8}" y="0" width="12" height="20" fill="{SIGNAL}"/></g>'
-     + text(600, 240, "AI tools, Apple-platform apps and research systems that have to prove they work.", 18, "#9aa4ad", anchor="middle")
-     + slot(56, 72, 164, 190, "pad") + slot(980, 72, 164, 190, "star"))
-svg("banner", BW, BH, b, "Wallace Chen (Mariiiiiio): AI tools, Apple-platform apps and research systems that have to prove they work.", "b")
+     + f'<g transform="translate(64 92)">{name_svg}</g>'
+     + f'<g transform="translate(64 166)">{handle}<rect class="cur" x="{hw_ + 8}" y="0" width="12" height="20" fill="{SIGNAL}"/></g>'
+     + text(64, 228, "AI tools, Apple-platform apps and research systems", 17, "#9aa4ad")
+     + text(64, 252, "that have to prove they work.", 17, "#9aa4ad"))
+svg("banner", BW, BH, b, "Wallace Chen (Mariiiiiio), drifting in space over the Earth: AI tools, Apple-platform apps and research systems that have to prove they work.", "b")
 
 # about
 H = 264
