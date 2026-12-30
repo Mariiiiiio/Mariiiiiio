@@ -6,12 +6,12 @@
 <a href="https://mariiiiiio.cloud/resume/"><img src="./assets/btn-resume.svg" alt="Résumé"></a>
 <a href="https://www.linkedin.com/in/wei-ren-chen-wallace"><img src="./assets/btn-linkedin.svg" alt="LinkedIn"></a>
 <a href="mailto:mr.wallishere@gmail.com"><img src="./assets/btn-email.svg" alt="Email"></a>
-<br><img src="./assets/meta.svg" alt="London, UK | MSc AI Applications & Innovation, Imperial College London | mariiiiiio.cloud">
+<br><a href="https://mariiiiiio.cloud"><img src="./assets/meta.svg" alt="London, UK | MSc AI Applications & Innovation, Imperial College London | mariiiiiio.cloud"></a>
 </p>
 
-<p align="center"><img src="./assets/about.svg" alt="About: AI engineer who designs the system first. I build with large language models and multi-agent tooling; most of my effort goes into requirements, architecture and choosing the right tools."></p>
+<p align="center"><a href="https://mariiiiiio.cloud"><img src="./assets/about.svg" alt="About: AI engineer who designs the system first. I build with large language models and multi-agent tooling; most of my effort goes into requirements, architecture and choosing the right tools."></a></p>
 
-<p align="center"><img src="./assets/sec-work.svg" alt="Selected work"></p>
+<p align="center"><a href="https://mariiiiiio.cloud/#work"><img src="./assets/sec-work.svg" alt="Selected work"></a></p>
 
 <p align="center">
 <a href="https://github.com/Mariiiiiio/FusionPalmID"><img src="./assets/card-fusionpalmid.svg" alt="FusionPalmID: contactless authentication that fuses palm print and palm vein images. 0.964 mAP@50, published in The Visual Computer 2025."></a>
@@ -22,12 +22,12 @@
 <a href="https://github.com/Mariiiiiio/pionex-tg-bot"><img src="./assets/card-pionex-tg-bot.svg" alt="Pionex Telegram AI Bot: manage spot grid bots by chatting. 16 unit tests passing."></a>
 </p>
 
-<p align="center"><img src="./assets/sec-live.svg" alt="Telemetry"></p>
+<p align="center"><a href="https://github.com/Mariiiiiio?tab=repositories"><img src="./assets/sec-live.svg" alt="Telemetry"></a></p>
 
-<p align="center"><img src="./assets/telemetry.svg" alt="Live GitHub stats: contributions, streaks, stars and languages, refreshed daily."></p>
+<p align="center"><a href="https://github.com/Mariiiiiio?tab=repositories"><img src="./assets/telemetry.svg" alt="Live GitHub stats: contributions, streaks, stars and languages, refreshed daily."></a></p>
 
-<p align="center"><img src="./assets/sec-stack.svg" alt="Toolkit"></p>
+<p align="center"><a href="https://mariiiiiio.cloud/resume/"><img src="./assets/sec-stack.svg" alt="Toolkit"></a></p>
 
-<p align="center"><img src="./assets/stack.svg" alt="Toolkit: AI and research, Apple platforms, backend and data."></p>
+<p align="center"><a href="https://mariiiiiio.cloud/resume/"><img src="./assets/stack.svg" alt="Toolkit: AI and research, Apple platforms, backend and data."></a></p>
 
 <p align="center"><sub>Case studies with the full evidence → <a href="https://mariiiiiio.cloud/#work">mariiiiiio.cloud</a></sub></p>
